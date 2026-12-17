@@ -1,0 +1,72 @@
+# ==========================================
+# SafeRoad AI - Git ignore configuration
+# ==========================================
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node.js / Next.js
+node_modules/
+.next/
+out/
+dist/
+.turbo/
+.vercel/
+*.tsbuildinfo
+npm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Datasets
+data/raw/*
+!data/raw/.gitkeep
+
+data/processed/*
+!data/processed/.gitkeep
+
+# Machine learning artifacts
+*.pkl
+*.joblib
+*.onnx
+*.pt
+*.pth
+*.h5
+*.safetensors
+
+# Local database and logs
+*.db
+*.sqlite3
+*.log
+logs/
+
+# Testing and coverage
+coverage/
+.coverage
+htmlcov/
+playwright-report/
+test-results/
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
