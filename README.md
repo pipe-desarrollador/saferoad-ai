@@ -1,100 +1,114 @@
 # SafeRoad AI
 
-> Road Safety Intelligence Platform
+Open-source road safety intelligence platform for analyzing historical road traffic crash data through geospatial visualization, statistical analytics, and explainable machine learning.
 
-SafeRoad AI is an open-source platform designed to analyze
-road traffic crash data through geospatial analytics,
-data visualization, and explainable machine learning.
+> **Current Status:** Phase 0 Documentation Closed (Ready for Phase 1 Data Discovery) — No datasets have been downloaded, validated, or analyzed yet, and application source code has not yet been implemented.
 
-## Project Status
+## Project Overview
 
-Under active development — Phase 1: Project Foundation.
+SafeRoad AI is designed to help mobility analysts, road safety researchers, public mobility institutions, and academic teams explore historical road traffic crash patterns, identify spatial concentrations and temporal anomalies, and generate traceable, reproducible analytical reports.
 
-## Problem Statement
-
-Road traffic crash datasets contain valuable information
-that can support evidence-based decision-making.
-
-However, extracting meaningful patterns from these datasets
-requires data processing, statistical analysis, and
-geospatial visualization.
-
-SafeRoad AI aims to integrate these capabilities into
-a unified and accessible platform.
+- **Initial Geographical Scope:** Bogotá, Colombia
+- **Target Release:** MVP 1.0
+- **Development Model:** Single developer
+- **Repository Model:** Monorepository (`apps/`, `data/`, `docs/`, `infrastructure/`, `ml/`, `notebooks/`, `pipelines/`, `tests/`)
 
 ## Objectives
 
-- Analyze historical road traffic crash data.
-- Identify spatial and temporal crash patterns.
-- Visualize crash concentrations through interactive maps.
-- Detect statistical anomalies using machine learning.
-- Generate reproducible and explainable analytical results.
+1. **Standardized Ingestion & Traceability:** Establish reproducible ingestion and validation pipelines for official historical crash datasets with explicit provenance and data-quality reporting.
+2. **Geospatial Intelligence:** Provide interactive maps, density heatmaps, and comparative area views to inspect historical crash distributions across Bogotá.
+3. **Statistical & Temporal Analytics:** Deliver clear statistical indicators and temporal trend breakdowns subject to verified dataset attributes.
+4. **Explainable Anomaly Detection:** Apply interpretable machine learning techniques to flag spatial-temporal statistical anomalies while documenting model assumptions, limitations, and explanatory factors.
+5. **Reproducible Reporting:** Enable exportable analytical outputs and REST API access backed by automated testing and containerized local infrastructure.
 
 ## MVP Scope
 
-The initial version will focus on Bogotá, Colombia.
+### Included in MVP 1.0
 
-Planned modules:
+- **Data Ingestion and Validation:** Import official historical crash datasets, validate schemas/coordinates/timestamps, clean records with auditable rules, and surface data provenance and quality metrics.
+- **Geospatial Visualization:** Interactive crash maps, crash density heatmaps, spatial concentration identification, and geographical area comparison.
+- **Statistical Dashboard:** Core crash indicators, temporal trend analysis, and filtering by date, location, and severity (subject to available dataset fields).
+- **Machine Learning Anomaly Detection:** Unsupervised/statistical ML anomaly detection with transparent feature-level or rule-level explanations.
+- **Analytical Reporting:** Exportable **CSV** and **PDF** analytical reports (with provenance, filters, generation date, assumptions, and limitations in PDF outputs) plus **JSON** REST API endpoints serving validated analytical datasets and insights.
 
-- Interactive geospatial visualization.
-- Statistical analytics dashboard.
-- Data ingestion and processing pipelines.
-- Machine learning anomaly detection.
-- Analytical reporting.
+### Out of Scope for MVP 1.0
 
-## Planned Technology Stack
+- Real-time accident prediction or live traffic streaming
+- Camera and video surveillance analytics
+- Turn-by-turn GPS navigation
+- Route safety recommendations
+- Individual driver profiling or behavioral scoring
+- Generative AI chatbots
+- Multi-city production deployment
 
-| Layer | Technology |
+## Technology Stack (Proposed)
+
+> **Note:** Dependency versions will be pinned only after compatibility verification during environment setup (see [ADR-001](docs/decisions/ADR-001-initial-architecture.md)).
+
+| Layer | Proposed Technologies |
 | --- | --- |
-| Frontend | Next.js, TypeScript, Tailwind CSS |
-| Backend | Python, FastAPI |
-| Database | PostgreSQL, PostGIS |
-| Geospatial | GeoPandas, Leaflet |
-| Machine Learning | Scikit-learn |
-| Data Analysis | Pandas, Jupyter |
-| Infrastructure | Docker |
-| Version Control | Git, GitHub |
+| **Frontend** | Next.js, TypeScript, Tailwind CSS, Leaflet, Recharts |
+| **Backend API** | FastAPI (Python), Modular Monolith, REST |
+| **Database & Spatial Engine** | PostgreSQL, PostGIS |
+| **Data Engineering & ML** | Pandas, GeoPandas, Scikit-learn, Jupyter |
+| **Infrastructure & Testing** | Docker, Pytest, Playwright |
 
-## Project Structure
+## Repository Structure
 
-- `apps/web`: Frontend application.
-- `apps/api`: Backend REST API.
-- `data`: Raw and processed datasets.
-- `notebooks`: Exploratory data analysis.
-- `pipelines`: Data ingestion and transformation.
-- `ml`: Machine learning experiments and models.
-- `infrastructure`: Infrastructure configuration.
-- `docs`: Technical documentation.
-- `tests`: Automated testing.
+```text
+saferoad-ai/
+├── apps/
+│   ├── api/                 # FastAPI modular monolithic backend (planned)
+│   └── web/                 # Next.js TypeScript frontend (planned)
+├── data/
+│   ├── raw/                 # Immutable raw datasets (gitignored; .gitkeep preserved)
+│   └── processed/           # Cleaned/validated datasets (gitignored; .gitkeep preserved)
+├── docs/
+│   ├── architecture/        # System architecture diagrams and guides
+│   ├── audits/              # Engineering documentation and quality audit reports
+│   ├── decisions/           # Architecture Decision Records (ADRs)
+│   └── requirements/        # Product Vision and Software Requirements Specification (SRS)
+├── infrastructure/          # Docker, database initialization, and deployment configs (planned)
+├── ml/                      # Anomaly detection models and explainability modules (planned)
+├── notebooks/               # Exploratory analysis and prototyping notebooks
+├── pipelines/               # Decoupled ETL / data validation pipelines (planned)
+├── tests/                   # Cross-cutting integration and E2E test suites (planned)
+├── .env.example             # Environment variable template (no secrets)
+├── .gitignore               # Ignores secrets, dependencies, datasets, and serialized models
+├── LICENSE                  # MIT License
+└── README.md                # Project overview and documentation index
+```
 
-## Roadmap
+## Documentation Index
 
-- [ ] Phase 1: Project foundation and data exploration.
-- [ ] Phase 2: Data engineering.
-- [ ] Phase 3: Backend development.
-- [ ] Phase 4: Frontend development.
-- [ ] Phase 5: Machine learning integration.
-- [ ] Phase 6: Testing and system integration.
-- [ ] Phase 7: Deployment and release.
+- [Product Vision](docs/requirements/PRODUCT_VISION.md) — Product scope, target users, value proposition, objectives, and risks.
+- [Software Requirements Specification (SRS)](docs/requirements/SRS.md) — Functional (`RF-001`–`RF-015`) and non-functional (`RNF-001`–`RNF-011`) requirements, analytical rules, and traceability.
+- [ADR-001: Initial Architecture](docs/decisions/ADR-001-initial-architecture.md) — Accepted architectural style, technology stack selection, licensing boundaries, and high-level diagram.
+- [Product Owner Decisions](docs/decisions/PRODUCT_OWNER_DECISIONS.md) — Approved governance, export format, and basemap tile policy decisions (`OD-01`–`OD-04`).
+- [SR-002: Engineering Documentation Quality Audit](docs/audits/SR-002-documentation-audit.md) — Evidence-based audit findings, corrections, closure addendum (`SR-002.1`), and Phase 0 quality gate evaluation.
 
-## Responsible AI
+## Roadmap (MVP 1.0)
 
-SafeRoad AI is intended as an analytical decision-support
-tool. Its results must not be interpreted as guarantees
-of future road safety conditions.
+1. **Phase 0 — Project Foundation (Completed):** Repository structure, product vision, SRS, accepted `ADR-001`, documentation audit (`SR-002`), and Product Owner decision closure (`SR-002.1`).
+2. **Phase 1 — Data Discovery & Ingestion Pipeline (Next):** Source verification for Bogotá historical crash data, license verification, schema profiling, cleaning rules, and PostgreSQL/PostGIS loading.
+3. **Phase 2 — Core Backend & Geospatial API:** FastAPI modular monolith, spatial queries, statistical aggregations, and data provenance endpoints.
+4. **Phase 3 — ML Anomaly Detection & Explainability:** Baseline anomaly detection pipeline, validation checks, and human-readable explanation outputs.
+5. **Phase 4 — Web Dashboard & Reporting:** Interactive Leaflet maps, Recharts statistical views, geographical comparisons, and analytical exports.
+6. **Phase 5 — Verification & MVP 1.0 Release:** Automated Pytest and Playwright suites, Docker reproducibility checks, and documentation alignment.
 
-Data limitations, model performance, and methodological
-assumptions will be documented throughout development.
+## Responsible AI & Analytical Principles
+
+- **No Risk Misinterpretation:** Crash frequency and spatial crash density must **not** be equated with individual crash risk without appropriate exposure denominators (e.g., traffic volume, road length, or population exposure).
+- **Non-Causality & Historical Limits:** Statistical anomalies do not establish causation, and historical patterns do not guarantee future outcomes.
+- **No Silent Imputation:** Missing coordinates, incomplete fields, reporting bias, and record exclusions must be surfaced transparently rather than replaced silently with invented values.
+- **Explainable & Evidence-Based ML:** Models must be selected based on Phase 1–3 exploratory evidence, compared against statistical baselines, validated with temporal/spatial dependence in mind to reduce leakage, and paired with interpretable explanations and explicit limitations.
+- **Full Reproducibility:** Experiments and pipelines must record dataset versions, preprocessing parameters, and model configurations.
+- **Privacy & Non-Profiling:** Analysis operates strictly on aggregated or non-identifying historical crash records; individual driver profiling is explicitly prohibited.
 
 ## Author
 
-Andrés Felipe Echeverri Serrano
-
-Universidad de Caldas — Computer Engineering
-
-GitHub: [pipe-desarrollador](https://github.com/pipe-desarrollador)
+- **Andrés Felipe Echeverri Serrano**
 
 ## License
 
-MIT License. Third-party datasets remain subject to
-their respective licenses and terms of use.
+This project is licensed under the MIT License — see [LICENSE](LICENSE) for details.
